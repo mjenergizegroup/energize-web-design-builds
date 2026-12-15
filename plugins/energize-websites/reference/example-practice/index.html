@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Family Dental | Dentist in Riverton &amp; Oakdale, ST</title>
+<meta name="description" content="Family and cosmetic dentistry in Riverton &amp; Oakdale, ST. Invisalign, veneers, implants and emergency care from Dr. Ben &amp; Dr. Anna Example.">
+<link rel="icon" href="assets/img/site-icon.png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/img/site-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Example Family Dental">
+<meta property="og:title" content="Example Family Dental | Dentists You Can Trust">
+<meta property="og:description" content="Family &amp; cosmetic dentistry in Riverton and Oakdale, ST, from husband-and-wife team Dr. Ben &amp; Dr. Anna Example. A family practice since 1985.">
+<meta property="og:image" content="assets/img/share-example.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/example.css">
+<style>
+  /* Homepage-only layout */
+  .hero { padding: clamp(4rem, 8vw, 7rem) 0 var(--s-5); }
+  .hero-top { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3rem; align-items: stretch; margin-bottom: var(--s-6); }
+  .hero-top .display { margin: 0; }
+  .hero-side { max-width: 440px; justify-self: end; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero-side .lead { margin: .2em 0 var(--s-4); }
+  .hero-side .btn-row { flex-wrap: nowrap; gap: 1.5rem; }
+  .hero-side p { margin-bottom: var(--s-4); }
+  .hero-proof { display: flex; align-items: center; gap: .75rem; margin-top: var(--s-4); font-size: .85rem; color: var(--muted); }
+  .hero-img { aspect-ratio: 16/7.8; }
+  .hero-slider .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease); will-change: transform, opacity; }
+  .hero-slider .slide.is-active { opacity: 1; z-index: 1; }
+  /* Ken Burns: a slow zoom + drift through each slide (runs on the outgoing slide too, so the fade never snaps) */
+  .hero-slider .slide.is-active, .hero-slider .slide.is-prev { animation: kenburns 8.6s linear both; }
+  .hero-slider .slide:nth-of-type(even).is-active, .hero-slider .slide:nth-of-type(even).is-prev { animation-name: kenburns-alt; }
+  @keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+  @keyframes kenburns-alt { from { transform: scale(1.12) translate(1.5%, -1%); } to { transform: scale(1.02) translate(0, 0); } }
+  .hero-badge, .slider-dots { z-index: 2; }
+  .slider-dots { position: absolute; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1.4rem, 3.4vw, 2.4rem); display: flex; gap: .5rem; }
+  .slider-dots button { all: unset; cursor: pointer; width: 44px; padding: 10px 0; }
+  .slider-dots button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  .slider-dots i { display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,.45); overflow: hidden; }
+  .slider-dots i::after { content: ""; display: block; height: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; }
+  .slider-dots .is-active i::after { animation: dot-fill var(--dur, 7s) linear forwards; }
+  .slider-dots .is-done i::after { transform: scaleX(1); }
+  @keyframes dot-fill { to { transform: scaleX(1); } }
+  .hero-badge { position: absolute; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-radius: var(--r-md); padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: center; }
+  .hero-badge b { font: 500 2.2rem/1 var(--font-display); color: var(--navy); }
+  .hero-badge span { font-size: .8rem; line-height: 1.4; color: var(--muted); }
+
+  .doctors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  .doctor .frame { aspect-ratio: 4/5; margin-bottom: var(--s-3); }
+  .doctor .role { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .doctor h3 { margin: .4rem 0 .75rem; }
+  .doctor p { color: var(--muted); font-size: .95rem; }
+  .doctors-intro { position: sticky; top: 130px; }
+
+
+  .spotlight { display: grid; grid-template-columns: 1fr 1.1fr; border-radius: var(--r-lg); overflow: hidden; }
+  .spotlight .copy { padding: clamp(2.5rem, 6vw, 5.5rem); }
+  .spotlight .frame { border-radius: 0; min-height: 520px; }
+  .spotlight blockquote { margin: var(--s-4) 0; padding-left: var(--s-3); border-left: 1px solid var(--powder); font: italic 500 1.6rem/1.3 var(--font-display); color: var(--white); }
+
+  .ba-card { margin: 0; }
+  .ba { position: relative; aspect-ratio: 4/5; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
+  .ba img { width: 100%; height: 100%; object-fit: cover; }
+  .ba-pair { display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .ba-pair img { height: 100%; min-height: 0; object-position: center 62%; }
+  .ba-tag { position: absolute; left: .9rem; top: .9rem; padding: .35rem .7rem; border-radius: var(--r-pill); background: rgba(255,255,255,.92); color: var(--navy); font: 600 .65rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; }
+  .ba-tag.is-after { top: auto; bottom: .9rem; background: var(--navy); color: var(--white); }
+  .ba-caption { display: flex; justify-content: space-between; padding: var(--s-2) .25rem 0; font-size: .85rem; }
+  .ba-caption b { color: var(--navy); }
+
+  .invis-img { aspect-ratio: 5/6; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: var(--s-4) 0; display: grid; gap: var(--s-3); }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 1rem; }
+  .steps li::before { content: "0" counter(s); font: 500 1.5rem/1 var(--font-display); color: var(--powder); padding-top: .2rem; }
+  .steps b { display: block; color: var(--navy); }
+  .steps span { color: var(--muted); font-size: .95rem; }
+
+  .why { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .why h4 { margin-bottom: .5rem; color: var(--navy); }
+  .why p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3); }
+  .reviews-head { grid-column: span 2; align-self: center; padding-right: var(--s-5); }
+  .review-score { display: flex; align-items: center; gap: 1rem; margin-top: var(--s-3); }
+  .review-score b { font: 500 3rem/1 var(--font-display); color: var(--navy); }
+
+  .plan-card { border-radius: var(--r-lg); padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: var(--s-2); }
+  .plan-card h3 { margin: 0; }
+  .plan-card .checks { margin: var(--s-2) 0 var(--s-3); }
+  .plan-card.navy .checks li { border-color: rgba(255,255,255,.12); color: #dbe4ef; }
+  .plan-card .btn { align-self: flex-start; margin-top: auto; }
+
+  .contact { border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .contact .copy { padding: clamp(2.5rem, 6vw, 5rem); }
+  .locations { display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+  .loc { border-top: 1px solid rgba(255,255,255,.15); padding-top: var(--s-3); display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; }
+  .loc b { color: var(--white); font: 500 1.4rem/1.2 var(--font-display); }
+  .loc span { font-size: .9rem; }
+  .loc a { font-size: .9rem; color: var(--white); text-decoration: none; font-weight: 600; grid-row: span 2; align-self: center; }
+  .contact .frame { border-radius: 0; min-height: 420px; }
+
+  /* Mobile menu (native <details>, no JS) */
+  .menu-toggle summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+  .menu-toggle summary::-webkit-details-marker { display: none; }
+  .menu-toggle summary i, .menu-toggle summary i::before, .menu-toggle summary i::after { display: block; width: 18px; height: 1.5px; background: var(--navy); position: relative; content: ""; }
+  .menu-toggle summary i::before { position: absolute; top: -6px; } .menu-toggle summary i::after { position: absolute; top: 6px; }
+  .menu-toggle .panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); padding: var(--s-3) var(--gutter) var(--s-4); display: grid; gap: 1rem; }
+  .menu-toggle .panel a { text-decoration: none; font: 500 1.5rem/1.2 var(--font-display); color: var(--navy); }
+  /* Mobile menu motion: panel unrolls, links fade up in sequence, burger becomes an X; .is-closing plays it in reverse */
+  .menu-toggle summary i { transition: background .2s; }
+  .menu-toggle summary i::before, .menu-toggle summary i::after { transition: top .3s var(--ease), transform .3s var(--ease); }
+  .menu-toggle[open]:not(.is-closing) summary i { background: transparent; }
+  .menu-toggle[open]:not(.is-closing) summary i::before { top: 0; transform: rotate(45deg); }
+  .menu-toggle[open]:not(.is-closing) summary i::after { top: 0; transform: rotate(-45deg); }
+  .menu-toggle[open] .panel { animation: menu-drop .55s var(--ease) both; box-shadow: 0 24px 40px -28px rgba(21, 42, 70, .35); }
+  .menu-toggle[open] .panel > * { animation: menu-link .5s var(--ease) both; }
+  .menu-toggle[open] .panel > :nth-child(2) { animation-delay: .05s; } .menu-toggle[open] .panel > :nth-child(3) { animation-delay: .1s; }
+  .menu-toggle[open] .panel > :nth-child(4) { animation-delay: .15s; } .menu-toggle[open] .panel > :nth-child(5) { animation-delay: .2s; }
+  .menu-toggle[open] .panel > :nth-child(6) { animation-delay: .25s; } .menu-toggle[open] .panel > :nth-child(7) { animation-delay: .3s; }
+  .menu-toggle.is-closing .panel { animation: menu-drop .35s var(--ease) reverse both; }
+  .menu-toggle.is-closing .panel > * { animation: none; }
+  @keyframes menu-drop { from { clip-path: inset(0 0 100% 0); opacity: .6; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+  @keyframes menu-link { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .header-cta { display: flex; gap: .75rem; align-items: center; }
+
+  .map-wrap { display: grid; grid-template-columns: 380px 1fr; gap: var(--s-3); align-items: stretch; }
+  .loc-list { display: grid; gap: var(--s-3); align-content: start; }
+  .loc-card { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--white); transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+  .loc-card.is-active { border-color: var(--navy); box-shadow: var(--shadow-soft); }
+  .loc-select { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: .35rem; width: 100%; padding: 1.75rem 1.75rem 1.25rem; position: relative; }
+  .loc-select:focus-visible { outline: 2px solid var(--powder); outline-offset: -4px; border-radius: var(--r-md); }
+  .loc-select b { font: 500 1.6rem/1.15 var(--font-display); color: var(--navy); }
+  .loc-select span { font-size: .92rem; color: var(--muted); line-height: 1.55; }
+  .loc-select .rating { font-size: .8rem; margin-top: .35rem; }
+  .loc-select .stars { color: var(--gold); }
+  .loc-pin { position: absolute; top: 1.75rem; right: 1.75rem; font: 500 1rem/1 var(--font-display) !important; color: var(--powder) !important; }
+  .loc-card.is-active .loc-pin { color: var(--navy) !important; }
+  .loc-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 1rem 1.75rem 1.5rem; border-top: 1px solid var(--line); }
+  .loc-links a { font-size: .85rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .loc-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .map-frame { min-height: 520px; }
+  .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.75); }
+
+  /* Membership announcement bar */
+  .announce { display: block; text-align: center; background: var(--powder-soft); color: var(--navy); font-size: .85rem; padding: .7rem var(--gutter); text-decoration: none; }
+  .announce b { font-weight: 700; }
+  .announce u { text-decoration: none; white-space: nowrap; font-weight: 600; margin-left: .35rem; border-bottom: 1px solid var(--navy); }
+  .announce:hover u { border-color: var(--powder); }
+  .only-sm { display: none; }
+
+  /* Cherry floating widget */
+  .cherry { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 60; display: grid; justify-items: end; gap: .75rem; }
+  .cherry-pill { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .8rem; background: var(--navy); color: var(--white); padding: .8rem 1.3rem .8rem .8rem; border-radius: var(--r-pill); box-shadow: 0 14px 32px -14px rgba(21, 42, 70, .55); transition: transform .3s var(--ease), background .3s; }
+  .cherry-pill:hover { transform: translateY(-2px); background: var(--navy-deep); }
+  .cherry-pill:focus-visible { outline: 2px solid var(--powder); outline-offset: 3px; }
+  .cherry-pill b { display: block; font-size: .95rem; }
+  .cherry-pill small { display: block; font-size: .72rem; color: #c9d6e6; }
+  .cherry-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--white); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: .95rem; }
+  .cherry-panel { width: min(340px, calc(100vw - 2rem)); background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.75rem; box-shadow: 0 24px 60px -24px rgba(21, 42, 70, .35); position: relative; animation: rise .4s var(--ease) both; }
+  .cherry-panel[hidden] { display: none; }
+  .cherry-panel h3 { margin: 0 0 .5rem; }
+  .cherry-panel .eyebrow { margin-bottom: .75rem; }
+  .cherry-panel .checks { margin: 1rem 0 1.25rem; font-size: .9rem; }
+  .cherry-panel .checks li { padding: .55rem 0 .55rem 1.75rem; }
+  .cherry-panel .checks li::before { top: .95rem; }
+  .cherry-panel .btn { width: 100%; }
+  .cherry-close { all: unset; cursor: pointer; position: absolute; top: .75rem; right: 1rem; font-size: 1.5rem; line-height: 1; color: var(--muted); }
+
+  /* Sticky mobile call / book bar (phones only) */
+  .mobile-cta { display: none; }
+
+  @media (max-width: 1024px) {
+    .hero-side { justify-self: start; }
+    .hero-side .btn-row { flex-wrap: wrap; }
+    .map-wrap { grid-template-columns: 1fr; }
+    .loc-list { grid-template-columns: 1fr 1fr; }
+    .map-frame { min-height: 420px; }
+    .hero-top, .spotlight, .contact { grid-template-columns: 1fr; }
+    .reviews { grid-template-columns: 1fr 1fr; }
+    .reviews-head { grid-column: span 2; padding: 0 0 var(--s-3); }
+    .spotlight .frame { min-height: 360px; order: -1; }
+    .doctors-intro { position: static; }
+  }
+  @media (max-width: 760px) {
+    .hero-img { aspect-ratio: 4/3; }
+    .hero-badge { padding: .7rem .9rem; gap: .7rem; }
+    .hero-badge b { font-size: 1.6rem; }
+    .hero-badge span { font-size: .7rem; }
+    .slider-dots button { width: 28px; }
+    .doctors, .reviews { grid-template-columns: 1fr; }
+    #gallery .grid-4 { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .mobile-cta { display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: .7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,.95); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+    .mobile-cta .btn { padding: .9rem 1rem; }
+    .spotlight .copy, .contact .copy { padding: 2.75rem 1.5rem; }
+    .spotlight .btn-row .btn, .contact .btn-row .btn { width: 100%; }
+    .only-sm { display: inline; }
+    body { padding-bottom: 76px; }
+    .cherry { bottom: calc(86px + env(safe-area-inset-bottom)); right: .75rem; }
+    .cherry-pill { padding: .55rem 1rem .55rem .55rem; }
+    .cherry-pill small { display: none; }
+    .cherry-icon { width: 30px; height: 30px; }
+    .ba-tag { left: .5rem; top: .5rem; font-size: .55rem; padding: .3rem .55rem; }
+    .ba-tag.is-after { bottom: .5rem; }
+    .ba-caption { flex-direction: column; gap: .1rem; }
+    .loc-list { grid-template-columns: 1fr; }
+    .map-frame { min-height: 360px; }
+    .reviews-head { grid-column: auto; }
+    .header-cta .btn-outline { display: none; }
+    .header-cta .btn { padding: .7rem 1rem; font-size: .75rem; white-space: nowrap; }
+    .brand-logo { height: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Membership announcement (shown on load, per onboarding call) ===== -->
+<a class="announce" href="#membership"><b>No insurance? No problem.</b> <span class="hide-sm">Save with our in-house membership plan.</span> <u><span class="hide-sm">Learn more</span><span class="only-sm">See our membership plan</span> →</u></a>
+
+<!-- ===== Utility bar ===== -->
+<div class="utility">
+  <div class="container">
+    <span class="hide-sm">A family practice since 1985 · Riverton &amp; Oakdale</span>
+    <div class="u-right">
+      <a href="tel:15550100001">Oakdale (555) 010-0001</a>
+      <a class="hide-sm" href="tel:15550100002">Riverton (555) 010-0002</a>
+      <a class="pay" href="#pay-online">Pay Online →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="container" style="position:relative">
+    <a class="brand" href="index.html" aria-label="Example Family Dental home">
+      <img class="brand-logo" src="assets/img/logo-example-horizontal.png" alt="Example Dental" width="1089" height="307">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#cosmetic">Cosmetic</a>
+      <a href="#gallery">Smile Gallery</a>
+      <a href="#membership">Membership</a>
+      <a href="#locations">Locations</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-outline btn-sm" href="tel:15550100001">Call Office</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Book<span class="hide-sm"> Appointment</span></a>
+      <details class="menu-toggle">
+        <summary aria-label="Open menu"><i></i></summary>
+        <div class="panel">
+          <a href="#about">About</a><a href="#services">Services</a><a href="#cosmetic">Cosmetic</a>
+          <a href="#gallery">Smile Gallery</a><a href="#membership">Membership</a><a href="#locations">Locations</a>
+          <a class="btn btn-primary" href="#pay-online" style="font:600 .9rem/1 var(--font-body);color:#fff">Pay Online</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 1. Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow">Modern Family &amp; Cosmetic Dentistry</span>
+        <h1 class="display">Dentists you can <em>trust.</em><br>From people you know.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead">We're not just here to treat your teeth. We're here to get to know you, understand your goals, and take care of your family for years to come.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#contact">Schedule Appointment</a>
+          <a class="link-arrow" href="tel:15550100001">Call (555) 010-0001</a>
+        </div>
+      </div>
+    </div>
+    <div class="frame hero-img hero-slider" aria-roledescription="carousel" aria-label="Meet the Example dentists">
+      <!-- Add a slide: one more <img class="slide"> here; the dots build themselves -->
+      <img class="slide is-active" src="assets/img/doctors-trio.jpg" alt="the three dentists" style="object-position:center 22%">
+      <img class="slide" src="assets/img/hero-doctors.jpg" alt="Dr. Anna and Dr. Ben Example" style="object-position:center 30%">
+      <div class="hero-badge"><b>350+</b><span><span class="stars">★★★★★</span><br>Five-star Google reviews<br>across both locations</span></div>
+      <div class="slider-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Service ribbon -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>Invisalign</span><span>Porcelain Veneers</span><span>Cosmetic Dentistry</span><span>Dental Implants</span><span>Emergency Care</span><span>Family Dentistry</span><span>Teeth Whitening</span>
+    <span>Invisalign</span><span>Porcelain Veneers</span><span>Cosmetic Dentistry</span><span>Dental Implants</span><span>Emergency Care</span><span>Family Dentistry</span><span>Teeth Whitening</span>
+  </div>
+</div>
+
+<!-- ===== 2. Trust & credibility ===== -->
+<section class="section bg-ivory" id="about">
+  <div class="container">
+    <div class="split" style="margin-bottom:var(--s-6)">
+      <div>
+        <span class="eyebrow">The five-star dental experience</span>
+        <h2>Three generations of caring for Riverton families.</h2>
+      </div>
+      <div>
+        <p class="lead">We're family, and we've been in this community since 1985. We built this practice around something we believe dentistry has lost along the way: trust.</p>
+        <p class="muted">Today a new generation of Example dentists pairs that small-business care with modern cosmetic and implant dentistry, so your whole family can get everything in one place, from first cleanings to complete smile makeovers.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1985</b><span>Family practice since</span></div>
+      <div class="stat"><b>350+</b><span>Five-star Google reviews</span></div>
+      <div class="stat"><b>3+</b><span>Generations serving Riverton</span></div>
+      <div class="stat"><b>2</b><span>Locations · Riverton &amp; Oakdale</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. Meet Dr. Ben & Dr. Anna ===== -->
+<section class="section">
+  <div class="container split">
+    <div class="doctors-intro">
+      <span class="eyebrow">Meet the dentists behind your smile</span>
+      <h2>Two dentists.<br>Dentist &amp; patient.<br><em>One community.</em></h2>
+      <p class="lead">Dental-school sweethearts, Dr. Ben and Dr. Anna bring complementary strengths to every family they care for.</p>
+      <a class="link-arrow" href="#about">Our story</a>
+    </div>
+    <div class="doctors">
+      <article class="doctor">
+        <div class="frame"><img src="assets/img/dr-anna.jpg" alt="Dr. Anna Example, DDS" style="object-position:center 20%"></div>
+        <span class="role">Cosmetic &amp; Comprehensive</span>
+        <h3>Dr. Anna Example, DDS</h3>
+        <p>Dr. Anna focuses on veneers, Invisalign and personalized smile design. She believes dentistry is both an art and a science.</p>
+      </article>
+      <article class="doctor">
+        <div class="frame"><img src="assets/img/dr-ben.jpg" alt="Dr. Ben Example, DDS" style="object-position:center 20%"></div>
+        <span class="role">Implants, Surgical &amp; Emergency</span>
+        <h3>Dr. Ben Example, DDS</h3>
+        <p>Dr. Ben loves helping patients through complex care: root canals, dental implants, emergencies and smile makeovers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. Featured services ===== -->
+<section class="section bg-sky" id="services">
+  <div class="container">
+    <div class="split center-y section-head" style="max-width:none">
+      <div><span class="eyebrow">What we do</span><h2>Complete care for every smile in your family.</h2></div>
+      <p class="muted" style="margin:0">From your child's first visit to a full cosmetic makeover, everything happens under one roof with dentists who already know your history.</p>
+    </div>
+    <div class="grid-3">
+      <a class="card is-featured" href="#invisalign"><span class="card-num">01</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 10c0-2 1.5-3 3-3h12c1.5 0 3 1 3 3 0 4-2 7-4 7-1.5 0-2-1.5-3-1.5h-4C9 15.5 8.5 17 7 17c-2 0-4-3-4-7Z"/><path d="M8 7v4M12 7v4M16 7v4"/></svg></span><h3>Invisalign</h3><p>Nearly invisible aligners to straighten teeth without brackets or wires.</p></a>
+      <a class="card" href="#cosmetic"><span class="card-num">02</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><h3>Porcelain Veneers</h3><p>Hand-designed by Dr. Anna for a smile that looks natural and feels like you.</p></a>
+      <a class="card" href="#cosmetic"><span class="card-num">03</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12c2 3 5 4.5 8 4.5s6-1.5 8-4.5"/><path d="M6.5 13.6v1.6M10 15.6v1.6M14 15.6v1.6M17.5 13.6v1.6"/><circle cx="12" cy="12" r="10"/></svg></span><h3>Cosmetic Dentistry</h3><p>Whitening, bonding and smile makeovers planned around your goals.</p></a>
+      <a class="card" href="#services"><span class="card-num">04</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 3h10l-1.5 5h-7z"/><path d="M9 11h6M9.5 14h5M10 17h4M11 20h2"/></svg></span><h3>Dental Implants</h3><p>Permanent, natural-feeling replacements for one tooth or a full arch.</p></a>
+      <a class="card" href="#contact"><span class="card-num">05</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Emergency Dentistry</h3><p>Prompt care for pain, chips and broken teeth. Call and we'll fit you in.</p></a>
+      <a class="card" href="#services"><span class="card-num">06</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c.5-4 2.7-6 5.5-6s5 2 5.5 6M13.5 16c.6-1.7 1.9-2.7 3.5-2.7 2.3 0 3.8 2 4.2 5"/></svg></span><h3>Family &amp; Preventive</h3><p>Cleanings, exams and kids' dentistry for every age, in one familiar place.</p></a>
+    </div>
+    <div class="center" style="margin-top:var(--s-5)"><a class="link-arrow" href="#services">View all services</a></div>
+  </div>
+</section>
+
+<!-- ===== 5. Cosmetic spotlight ===== -->
+<section class="section" id="cosmetic">
+  <div class="container">
+    <div class="spotlight bg-navy">
+      <div class="copy">
+        <span class="eyebrow">Cosmetic dentistry with Dr. Anna</span>
+        <h2>A smile designed around <em>you.</em></h2>
+        <p>No two smiles should look the same. Dr. Anna plans every veneer, whitening and Invisalign case by hand, matching shape and shade to your face, your features and the way you actually smile.</p>
+        <blockquote>"Dentistry should be both an art and a science."<br><span style="font:600 .75rem/2 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--powder);font-style:normal">Dr. Anna Example</span></blockquote>
+        <div class="btn-row">
+          <a class="btn btn-light" href="#contact">Book a Cosmetic Consultation</a>
+          <a class="btn btn-ghost-light" href="#gallery">See Smile Transformations</a>
+        </div>
+      </div>
+      <div class="frame"><img src="assets/img/dr-anna-loupes.jpg" alt="Dr. Anna Example wearing dental loupes" style="object-position:center 35%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Smile gallery ===== -->
+<section class="section" id="gallery" style="padding-top:0">
+  <div class="container">
+    <div class="split center-y section-head" style="max-width:none">
+      <div><span class="eyebrow">Smile gallery</span><h2>Real patients. Real transformations.</h2></div>
+      <div><p class="muted">Smile transformations designed by Dr. Anna Example. Every smile is shaped and shaded to suit the person wearing it.</p><a class="link-arrow" href="#gallery">View full gallery</a></div>
+    </div>
+    <div class="grid-4">
+      <figure class="ba-card"><div class="ba"><img src="assets/img/ba-case1-smile.jpg" alt="Before and after porcelain veneers, front smile" loading="lazy"><span class="ba-tag">Before</span><span class="ba-tag is-after">After</span></div><figcaption class="ba-caption"><b>Porcelain veneers</b><span class="muted">Dr. Anna</span></figcaption></figure>
+      <figure class="ba-card"><div class="ba"><img src="assets/img/ba-case2-profile.jpg" alt="Before and after porcelain veneers, side profile" loading="lazy"><span class="ba-tag">Before</span><span class="ba-tag is-after">After</span></div><figcaption class="ba-caption"><b>Porcelain veneers</b><span class="muted">Dr. Anna</span></figcaption></figure>
+      <figure class="ba-card"><div class="ba ba-pair"><img src="assets/img/ba-case3-before.jpg" alt="Patient smile before treatment" loading="lazy"><img src="assets/img/ba-case3-after.jpg" alt="Patient smile after treatment" loading="lazy"><span class="ba-tag">Before</span><span class="ba-tag is-after">After</span></div><figcaption class="ba-caption"><b>Smile makeover</b><span class="muted">Dr. Anna</span></figcaption></figure>
+      <figure class="ba-card"><div class="ba"><img src="assets/img/ba-case4-smile.jpg" alt="Before and after smile makeover, close-up" loading="lazy"><span class="ba-tag">Before</span><span class="ba-tag is-after">After</span></div><figcaption class="ba-caption"><b>Smile makeover</b><span class="muted">Dr. Anna</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. Invisalign ===== -->
+<section class="section bg-ivory" id="invisalign">
+  <div class="container split center-y">
+    <div class="frame invis-img"><img src="assets/img/dr-anna-smile-design.jpg" alt="Dr. Anna reviewing a smile design on a tablet"></div>
+    <div>
+      <span class="eyebrow">Invisalign clear aligners</span>
+      <h2>Straighter teeth, without anyone noticing.</h2>
+      <p class="lead">Clear, removable aligners that fit your life. Eat what you want, brush normally, and check in with us every few weeks.</p>
+      <ol class="steps">
+        <li><div><b>Invisalign consultation</b><span>Talk through your goals and see if clear aligners are right for you.</span></div></li>
+        <li><div><b>Custom aligner plan</b><span>Dr. Anna maps every movement around your goals.</span></div></li>
+        <li><div><b>Quick check-ins</b><span>Short visits that work around school and work.</span></div></li>
+      </ol>
+      <a class="btn btn-primary" href="#contact">Book an Invisalign Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. Why choose us ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow center">Why Example Family Dental</span>
+      <h2>Small-practice care. Big-practice capability.</h2>
+    </div>
+    <div class="grid-4">
+      <div class="why"><h4>Family-owned since 1985</h4><p>You'll see the same faces every visit, and they'll remember your name.</p></div>
+      <div class="why"><h4>Cosmetic &amp; implant focus</h4><p>Veneers, Invisalign and implants done here, without referrals across town.</p></div>
+      <div class="why"><h4>Honest recommendations</h4><p>We only suggest what you need and explain every option and cost up front.</p></div>
+      <div class="why"><h4>Room for everyone</h4><p>Kids, parents and grandparents, all cared for by one trusted team.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. Reviews ===== -->
+<section class="section bg-sky">
+  <div class="container reviews">
+    <div class="reviews-head">
+      <span class="eyebrow">Patient reviews</span>
+      <h2>What our patients<br>are saying.</h2>
+      <div class="review-score"><b>5.0</b><div><span class="stars">★★★★★</span><br><span class="small muted">350+ Google reviews across both locations</span></div></div>
+    </div>
+    <div class="review"><span class="quote-mark">“</span><p>Sample review. Replace with a real, verbatim Google review before launch; never write reviews.</p><footer><span class="stars">★★★★★</span>Patient name</footer></div>
+    <div class="review"><span class="quote-mark">“</span><p>Sample review. Replace with a real, verbatim Google review before launch; never write reviews.</p><footer><span class="stars">★★★★★</span>Patient name</footer></div>
+    <div class="review"><span class="quote-mark">“</span><p>Sample review. Replace with a real, verbatim Google review before launch; never write reviews.</p><footer><span class="stars">★★★★★</span>Patient name</footer></div>
+    <div class="review"><span class="quote-mark">“</span><p>Sample review. Replace with a real, verbatim Google review before launch; never write reviews.</p><footer><span class="stars">★★★★★</span>Patient name</footer></div>
+  </div>
+  <div class="container center" style="margin-top:var(--s-5)"><a class="link-arrow" href="https://maps.google.com/?cid=0000000000000000000" target="_blank" rel="noopener">Read more reviews on Google</a></div>
+</section>
+
+<!-- ===== 10. Membership & financing ===== -->
+<section class="section" id="membership">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow center">No insurance? No problem.</span>
+      <h2>Great care that fits your budget.</h2>
+    </div>
+    <div class="grid-2">
+      <div class="plan-card navy bg-navy">
+        <span class="eyebrow">In-house membership plan</span>
+        <h3>One simple monthly plan, from $39/month.</h3>
+        <ul class="checks"><li>Cleanings &amp; exams every 6 months</li><li>All imaging included, even 3D</li><li>10% off other dental services</li><li>$25 rollover reward with every visit</li></ul>
+        <a class="btn btn-light" href="https://www.dentalplan.me/example">Join the Membership Plan</a>
+      </div>
+      <div class="plan-card bg-ivory">
+        <span class="eyebrow">Financing with Cherry</span>
+        <h3>Pay over time with Cherry.</h3>
+        <ul class="checks"><li>0% APR options available</li><li>No hard credit checks. Apply in about 60 seconds</li><li>Simple monthly payments for cosmetic &amp; implant care</li></ul>
+        <a class="btn btn-outline" href="#cherry-apply" data-cherry-open>See if you qualify</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11. Contact CTA ===== -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="contact bg-navy">
+      <div class="copy">
+        <span class="eyebrow">Two locations · One family</span>
+        <h2>Ready to meet your new dental family?</h2>
+        <p>New patients are always welcome. Call the office closest to you, or request an appointment and we'll reach out to confirm a time.</p>
+        <div class="locations">
+          <div class="loc"><b>Oakdale</b><a href="tel:15550100001">(555) 010-0001</a><span>100 Main Street, Oakdale, ST 00001</span></div>
+          <div class="loc"><b>Riverton</b><a href="tel:15550100002">(555) 010-0002</a><span>200 Oak Ave, Riverton, ST 00002</span></div>
+        </div>
+        <div class="btn-row"><a class="btn btn-light" href="#schedule">Schedule Appointment</a><a class="btn btn-ghost-light" href="#pay-online">Pay Online</a></div>
+      </div>
+      <div class="frame"><img src="assets/img/dr-ben-dr-anna.jpg" alt="Dr. Ben and Dr. Anna Example" style="object-position:center 30%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12. Locations map ===== -->
+<section class="section" id="locations" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Find us</span>
+      <h2>Two offices, both close to home.</h2>
+    </div>
+    <div class="map-wrap">
+      <div class="loc-list">
+        <article class="loc-card is-active">
+          <button class="loc-select" type="button" aria-pressed="true"
+            data-map="https://maps.google.com/maps?q=Example%20Dental%2C%20100%20Main%20St%2C%20Oakdale%2C%20ST%2000001&amp;z=15&amp;output=embed">
+            <span class="loc-pin">01</span>
+            <b>Oakdale</b>
+            <span>100 Main Street<br>Oakdale, ST 00001</span>
+            <span class="rating"><span class="stars">★★★★★</span> 5.0 · 58 Google reviews</span>
+          </button>
+          <div class="loc-links">
+            <a href="tel:15550100001">(555) 010-0001</a>
+            <a href="https://maps.google.com/?cid=0000000000000000000" target="_blank" rel="noopener">Google listing</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Example%20Dental%2C%20100%20Main%20St%2C%20Oakdale%2C%20ST%2000001&amp;destination_place_id=PLACE_ID" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <button class="loc-select" type="button" aria-pressed="false"
+            data-map="https://maps.google.com/maps?q=Example%20Family%20Dental%2C%20200%20Oak%20Ave%2C%20Riverton%2C%20ST%2000002&amp;z=15&amp;output=embed">
+            <span class="loc-pin">02</span>
+            <b>Riverton</b>
+            <span>200 Oak Ave<br>Riverton, ST 00002</span>
+            <span class="rating"><span class="stars">★★★★★</span> 5.0 · 312 Google reviews</span>
+          </button>
+          <div class="loc-links">
+            <a href="tel:15550100002">(555) 010-0002</a>
+            <a href="https://maps.google.com/?cid=0000000000000000000" target="_blank" rel="noopener">Google listing</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Example%20Family%20Dental%2C%20200%20Oak%20Ave%2C%20Riverton%2C%20ST%2000002" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </article>
+      </div>
+      <div class="frame map-frame">
+        <iframe id="loc-map" title="Map of Example Dental, Oakdale" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Example%20Dental%2C%20100%20Main%20St%2C%20Oakdale%2C%20ST%2000001&amp;z=15&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // ponytail: keyless Google embed shows one place at a time; swap to a JS API map with both pins if a Maps API key is added
+  document.querySelectorAll('.loc-select').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.loc-card').forEach(function (c) {
+        var on = c.contains(btn);
+        c.classList.toggle('is-active', on);
+        c.querySelector('.loc-select').setAttribute('aria-pressed', on);
+      });
+      var map = document.getElementById('loc-map');
+      map.src = btn.dataset.map;
+      map.title = 'Map of ' + btn.querySelector('b').textContent + ' office';
+    });
+  });
+</script>
+
+<script>
+  // Collapse long reviews to 5 lines; only reviews that actually overflow get a toggle
+  document.querySelectorAll(".review p").forEach(function (p) {
+    if (p.scrollHeight <= p.clientHeight + 2) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "review-more"; btn.textContent = "Read more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = p.parentNode.classList.toggle("is-open");
+      btn.textContent = open ? "Show less" : "Read more";
+      btn.setAttribute("aria-expanded", open);
+    });
+    p.after(btn);
+  });
+</script>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-logo-footer" src="assets/img/logo-example-light.png" alt="Example Dental" width="797" height="516"></a>
+        <p style="margin-top:var(--s-3);max-width:300px">Dentists you can trust. From people you know. A Riverton family practice since 1985.</p>
+        <div class="social"><a href="https://www.instagram.com/exampledental/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/exampledental/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="#invisalign">Invisalign</a></li><li><a href="#cosmetic">Veneers</a></li><li><a href="#cosmetic">Cosmetic Dentistry</a></li><li><a href="#services">Dental Implants</a></li><li><a href="#services">Emergency Care</a></li><li><a href="#services">Family Dentistry</a></li></ul></div>
+      <div><h4>Patients</h4><ul><li><a href="#schedule">Schedule Appointment</a></li><li><a href="#pay-online">Pay Online</a></li><li><a href="#forms">Patient Forms</a></li><li><a href="#membership">Membership Plan</a></li><li><a href="#financing">Insurance &amp; Financing</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>100 Main Street<br>Oakdale, ST 00001</li><li><a href="tel:15550100001">(555) 010-0001</a></li><li style="margin-top:.75rem">200 Oak Ave<br>Riverton, ST 00002</li><li><a href="tel:15550100002">(555) 010-0002</a></li></ul></div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Example Family Dental. All Rights Reserved.</span>
+      <nav class="legal" aria-label="Legal"><a href="https://energize-group.com/" target="_blank" rel="noopener">Dentist Websites by <b>Energize Group</b></a><a href="#privacy-policy">Privacy Policy</a><a href="#accessibility-statement">Accessibility Statement</a><a href="#terms-of-service">Terms of Service</a><a href="#cookie-policy">Cookie Policy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Cherry "Pay over time" widget (on-brand stand-in; swap the button link for the practice's Cherry URL at launch) ===== -->
+<div class="cherry">
+  <div class="cherry-panel" id="cherry-panel" role="dialog" aria-labelledby="cherry-title" hidden>
+    <button class="cherry-close" type="button" aria-label="Close">×</button>
+    <span class="eyebrow">Financing</span>
+    <h3 id="cherry-title">Pay over time with Cherry</h3>
+    <p class="muted small">Spread the cost of your care into simple monthly payments.</p>
+    <ul class="checks"><li>0% APR options available</li><li>No hard credit checks</li><li>Apply in about 60 seconds</li><li>No hidden fees</li></ul>
+    <a class="btn btn-primary" href="#cherry-apply">See if you qualify</a>
+  </div>
+  <button class="cherry-pill" type="button" aria-expanded="false" aria-controls="cherry-panel">
+    <span class="cherry-icon" aria-hidden="true">%</span>
+    <span><b>Pay over time</b><small>No hard credit checks · 0% APR options</small></span>
+  </button>
+</div>
+
+<!-- ===== Sticky mobile call / book bar ===== -->
+<div class="mobile-cta">
+  <a class="btn btn-outline" href="tel:15550100001">Call Office</a>
+  <a class="btn btn-primary" href="#contact">Book Appointment</a>
+</div>
+
+<script>
+  // Cherry panel: pill toggles it; financing-card button opens it; Esc / × closes
+  (function () {
+    var pill = document.querySelector('.cherry-pill'), panel = document.getElementById('cherry-panel');
+    function set(open) { panel.hidden = !open; pill.setAttribute('aria-expanded', open); }
+    pill.addEventListener('click', function () { set(panel.hidden); });
+    panel.querySelector('.cherry-close').addEventListener('click', function () { set(false); });
+    document.querySelectorAll('[data-cherry-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); set(true); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
+</script>
+
+<script>
+  // Mobile menu: animate the close (a plain <details> snaps shut) and close after a link is tapped
+  (function () {
+    var menu = document.querySelector('.menu-toggle');
+    if (!menu) return;
+    function close() {
+      if (!menu.open || menu.classList.contains('is-closing')) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { menu.open = false; return; }
+      menu.classList.add('is-closing');
+      setTimeout(function () { menu.open = false; menu.classList.remove('is-closing'); }, 350);
+    }
+    menu.querySelector('summary').addEventListener('click', function (e) {
+      if (menu.open) { e.preventDefault(); close(); }
+    });
+    menu.querySelectorAll('.panel a').forEach(function (a) { a.addEventListener('click', close); });
+  })();
+</script>
+<script>
+  // Hero slider: crossfade every 7s with a Ken Burns drift; progress dots double as controls.
+  (function () {
+    var root = document.querySelector('.hero-slider');
+    var slides = root.querySelectorAll('.slide');
+    if (slides.length < 2) return;
+    var DUR = 7000, i = 0, timer;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = root.querySelector('.slider-dots');
+    dots.style.setProperty('--dur', DUR + 'ms');
+    slides.forEach(function (s, n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show photo ' + (n + 1) + ' of ' + slides.length);
+      b.innerHTML = '<i></i>';
+      b.addEventListener('click', function () { go(n); });
+      dots.appendChild(b);
+    });
+    var btns = dots.querySelectorAll('button');
+
+    function go(n) {
+      slides.forEach(function (s) { s.classList.remove('is-prev'); });
+      if (n !== i) { slides[i].classList.remove('is-active'); slides[i].classList.add('is-prev'); }
+      i = n;
+      void slides[i].offsetWidth;  // restart the Ken Burns animation
+      slides[i].classList.add('is-active');
+      btns.forEach(function (b, k) {
+        b.classList.remove('is-active');
+        b.classList.toggle('is-done', k < i);
+        b.setAttribute('aria-current', k === i);
+      });
+      void btns[i].offsetWidth;    // restart the progress fill
+      btns[i].classList.add('is-active');
+      clearTimeout(timer);
+      if (!still) timer = setTimeout(function () { go((i + 1) % slides.length); }, DUR);
+    }
+    go(0);
+  })();
+</script>
+<script>
+  // Entrance reveals, header shadow and stat count-up. Skipped entirely for reduced-motion users.
+  (function () {
+    var header = document.querySelector('.site-header');
+    addEventListener('scroll', function () { header.classList.toggle('is-scrolled', scrollY > 10); }, { passive: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+    var targets = '.section-head, .split > *, .stats .stat, .doctors > *, .grid-3 > *, .grid-4 > *, .reviews > *, .grid-2 > *, .spotlight, .contact, .loc-card, .map-frame';
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+        if (e.target.matches('.stat')) countUp(e.target.querySelector('b'));
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+    document.querySelectorAll(targets).forEach(function (el) {
+      if (el.closest('.hero') || el.parentElement.closest('.reveal')) return;  // hero animates on load; no nested reveals
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+
+    function countUp(b) {
+      var m = b.textContent.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      var end = +m[1], t0 = performance.now();
+      (function tick(t) {
+        var p = Math.min((t - t0) / 1400, 1);
+        b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + m[2];
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+  })();
+</script>
+</body>
+</html>

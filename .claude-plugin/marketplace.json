@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "energize",
+  "description": "Energize Group's Claude Code plugins for building dental practice websites.",
+  "owner": { "name": "Energize Group", "url": "https://energize-group.com/" },
+  "plugins": [
+    {
+      "name": "energize-websites",
+      "description": "Dental practice website builds: first draft from the onboarding doc, Elementor v4 conversion, service pages, and a strict pass/fail site reviewer.",
+      "source": "./plugins/energize-websites",
+      "category": "productivity"
+    }
+  ]
+}

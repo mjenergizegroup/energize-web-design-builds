@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/example.css">
+<style>
+  /* Page-only styles for presenting the system */
+  .ds-hero { padding: var(--s-7) 0 var(--s-6); border-bottom: 1px solid var(--line); }
+  .ds-block { padding: var(--s-7) 0; border-bottom: 1px solid var(--line); }
+  .ds-label { font: 600 .7rem/1 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-4); display: block; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s-3); }
+  .swatch { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--white); }
+  .swatch i { display: block; height: 120px; }
+  .swatch div { padding: 1rem; font-size: .8rem; line-height: 1.5; }
+  .swatch b { display: block; font-size: .9rem; color: var(--navy); }
+  .swatch code { color: var(--muted); }
+  .type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .type-row .spec { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+  .font-card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); }
+  .font-card .big { font-size: 5rem; line-height: 1; color: var(--navy); margin-bottom: var(--s-3); }
+  .space-row { display: flex; align-items: center; gap: 1.5rem; padding: .5rem 0; font-size: .8rem; color: var(--muted); }
+  .space-row i { display: block; height: 14px; background: var(--powder); border-radius: 3px; }
+  .radius-demo { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+  .radius-demo div { width: 120px; height: 90px; background: var(--sky); border: 1px solid var(--powder-soft); display: grid; place-items: end start; padding: .75rem; font-size: .75rem; color: var(--muted); }
+  .principles { counter-reset: p; }
+  .principles .card h3 { margin-top: var(--s-2); }
+  .logo-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+  .logo-wrap .frame { aspect-ratio: 4/3; display: grid; place-items: center; }
+  .elementor-map td, .elementor-map th { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--line); font-size: .88rem; }
+  .elementor-map { width: 100%; border-collapse: collapse; }
+  .elementor-map th { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 760px) { .type-row { grid-template-columns: 1fr; gap: .5rem; } .logo-wrap { grid-template-columns: 1fr; } .font-card .big { font-size: 3.5rem; } }
+</style>
+</head>
+<body>
+
+<header class="ds-hero">
+  <div class="container">
+    <span class="eyebrow">Design System · v1.0</span>
+    <h1 class="display">Example Family Dental<br><em>quiet, confident, generous.</em></h1>
+    <p class="lead" style="max-width:640px">The visual language for a modern family practice with a boutique cosmetic studio inside it. Built from the LD monogram, the client's request for lots of white space, and the editorial inspiration boards. Every value below is a CSS token that maps directly to an Elementor Global Color or Global Font, so a future rebrand is a settings change rather than a redesign.</p>
+    <div class="btn-row" style="margin-top:var(--s-4)"><a class="btn btn-primary" href="index.html">View homepage</a><a class="btn btn-outline" href="#elementor">Elementor mapping</a></div>
+  </div>
+</header>
+
+<!-- Direction -->
+<section class="ds-block">
+  <div class="container">
+    <span class="ds-label">01 — Direction</span>
+    <div class="grid-4 principles">
+      <div class="card"><span class="card-num">01</span><h3>White space is the luxury</h3><p>Sections breathe with 80–144px of vertical padding. One idea per section. This was the client's top request on the onboarding call.</p></div>
+      <div class="card"><span class="card-num">02</span><h3>Editorial, not clinical</h3><p>A classical serif for headlines echoes the monogram. A clean geometric sans keeps it modern and easy to read. No stock "tooth" clip art.</p></div>
+      <div class="card"><span class="card-num">03</span><h3>Family first, cosmetics forward</h3><p>Warm ivory backgrounds and real people for trust. Navy feature moments for Dr. Anna's cosmetic work and Invisalign.</p></div>
+      <div class="card"><span class="card-num">04</span><h3>Built to scale</h3><p>Tokens, repeatable cards, and a locations pattern that will hold a third or fourth office without a redesign.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Logo -->
+<section class="ds-block">
+  <div class="container">
+    <span class="ds-label">02 — Logo</span>
+    <div class="logo-wrap">
+      <div class="frame" style="background:var(--ivory)"><img src="assets/img/logo-example.png" alt="Example Dental logo" style="width:62%;height:auto"></div>
+      <div class="frame" style="padding:2rem;background:var(--navy)">
+        <img src="assets/img/logo-example-light.png" alt="Example Dental logo, light version" style="width:62%;height:auto">
+      </div>
+    </div>
+    <div class="frame" style="background:var(--white);border:1px solid var(--line);padding:2.5rem;margin-top:var(--s-3);display:grid;place-items:center"><img src="assets/img/logo-example-horizontal.png" alt="Example Dental horizontal logo" style="width:min(520px,100%);height:auto"></div>
+    <p class="muted small" style="margin-top:var(--s-3)">Stacked logo on ivory and navy, plus a horizontal lockup made from the same artwork for the site header. All three are transparent PNGs in <code>assets/img/</code> (<code>logo-example.png</code>, <code>logo-example-light.png</code>, <code>logo-example-horizontal.png</code>). Ask the client for an SVG before launch so it stays crisp at every size.</p>
+  </div>
+</section>
+
+<!-- Color -->
+<section class="ds-block">
+  <div class="container">
+    <span class="ds-label">03 — Color</span>
+    <div class="split" style="margin-bottom:var(--s-5)">
+      <h2>Two blues from the monogram, warmed by ivory.</h2>
+      <p class="lead">Navy carries authority and every primary action. Powder blue is the soft accent for rules, eyebrows and italics. White does most of the work. Rough ratio: <b>70% white / 15% ivory and sky / 12% navy / 3% powder</b>. Gold only appears in review stars.</p>
+    </div>
+    <div class="swatches">
+      <div class="swatch"><i style="background:var(--navy)"></i><div><b>Navy · Primary</b><code>#1F3A5F</code><br>Headings, buttons, feature panels</div></div>
+      <div class="swatch"><i style="background:var(--navy-deep)"></i><div><b>Deep Navy</b><code>#152A46</code><br>Hover, footer, utility bar</div></div>
+      <div class="swatch"><i style="background:var(--powder)"></i><div><b>Powder Blue · Secondary</b><code>#8FAACB</code><br>Accents, eyebrows, rules</div></div>
+      <div class="swatch"><i style="background:var(--powder-soft)"></i><div><b>Powder Tint</b><code>#DFE8F2</code><br>Hovers, placeholders</div></div>
+      <div class="swatch"><i style="background:var(--ivory)"></i><div><b>Ivory</b><code>#F6F1EA</code><br>Warm sections (trust, about)</div></div>
+      <div class="swatch"><i style="background:var(--sky)"></i><div><b>Sky</b><code>#F2F6FA</code><br>Cool sections, icon chips</div></div>
+      <div class="swatch"><i style="background:var(--white);border-bottom:1px solid var(--line)"></i><div><b>White</b><code>#FFFFFF</code><br>Default background</div></div>
+      <div class="swatch"><i style="background:var(--ink)"></i><div><b>Ink · Text</b><code>#1A2433</code><br>Body copy (AAA on white)</div></div>
+      <div class="swatch"><i style="background:var(--muted)"></i><div><b>Muted</b><code>#5D6878</code><br>Secondary copy (AA on white)</div></div>
+      <div class="swatch"><i style="background:var(--line)"></i><div><b>Line</b><code>#E6E2DB</code><br>Borders, dividers</div></div>
+      <div class="swatch"><i style="background:var(--gold)"></i><div><b>Star Gold · Accent</b><code>#C8A35A</code><br>Review stars only</div></div>
+    </div>
+    <p class="muted small" style="margin-top:var(--s-3)">Powder blue is decorative only: it does not pass contrast as text on white, so it's used for rules, large italic display words and labels, never for body copy or links.</p>
+  </div>
+</section>
+
+<!-- Type -->
+<section class="ds-block">
+  <div class="container">
+    <span class="ds-label">04 — Typography</span>
+    <div class="grid-2" style="margin-bottom:var(--s-6)">
+      <div class="font-card">
+        <div class="big" style="font-family:var(--font-display)">Aa <em style="color:var(--powder)">Ag</em></div>
+        <h4>Cormorant Garamond</h4>
+        <p class="muted small">Display / headings · weights 500, 600, italic 500. A refined Garamond with the same high-contrast classical strokes as the LD monogram. Gives the "boutique" feel without going stuffy. Free on Google Fonts and built into Elementor.</p>
+      </div>
+      <div class="font-card">
+        <div class="big" style="font-family:var(--font-body);font-weight:500;letter-spacing:-.03em">Aa Ag</div>
+        <h4>Manrope</h4>
+        <p class="muted small">Body, UI, buttons, eyebrows · weights 400–700. A modern geometric sans that reads cleanly on phones and matches the tracked caps in the logo tagline. Brings the "modern startup energy" from the brief.</p>
+      </div>
+    </div>
+    <div class="type-row"><div class="spec">Display<br>Cormorant 500 · 84/86<br>Hero only</div><div class="display" style="font-family:var(--font-display);color:var(--navy)">Dentists you can <em style="color:var(--powder)">trust</em></div></div>
+    <div class="type-row"><div class="spec">H1<br>Cormorant 500 · 64/69</div><h1 style="margin:0">From people you know</h1></div>
+    <div class="type-row"><div class="spec">H2<br>Cormorant 500 · 50/54</div><h2 style="margin:0">Meet the dentists behind your smile</h2></div>
+    <div class="type-row"><div class="spec">H3<br>Cormorant 500 · 30/35</div><h3 style="margin:0">Porcelain veneers</h3></div>
+    <div class="type-row"><div class="spec">H4<br>Manrope 700 · 20/24</div><h4 style="margin:0">Same-day emergency visits</h4></div>
+    <div class="type-row"><div class="spec">Eyebrow<br>Manrope 600 · 12 · +24% caps</div><div><span class="eyebrow" style="margin:0">Cosmetic Dentistry</span></div></div>
+    <div class="type-row"><div class="spec">Lead<br>Manrope 400 · 19/33</div><p class="lead" style="margin:0">We're not just here to treat your teeth. We're here to get to know you, understand your goals, and take care of your family for years to come.</p></div>
+    <div class="type-row"><div class="spec">Body<br>Manrope 400 · 16/27</div><p style="margin:0">Dr. Anna believes dentistry should be both an art and a science, and that every treatment plan should be tailored to the individual patient.</p></div>
+    <div class="type-row"><div class="spec">Small<br>Manrope 400 · 14</div><p class="small muted" style="margin:0">Mon–Thu 7:30am – 4:30pm</p></div>
+  </div>
+</section>
+
+<!-- Spacing / radius -->
+<section class="ds-block">
+  <div class="container split">
+    <div>
+      <span class="ds-label">05 — Spacing</span>
+      <div class="space-row"><i style="width:8px"></i>8 · s-1</div>
+      <div class="space-row"><i style="width:16px"></i>16 · s-2</div>
+      <div class="space-row"><i style="width:24px"></i>24 · s-3 · card gap</div>
+      <div class="space-row"><i style="width:32px"></i>32 · s-4</div>
+      <div class="space-row"><i style="width:48px"></i>48 · s-5</div>
+      <div class="space-row"><i style="width:64px"></i>64 · s-6 · heading → content</div>
+      <div class="space-row"><i style="width:96px"></i>96 · s-7</div>
+      <div class="space-row"><i style="width:144px"></i>80–144 · section padding (fluid)</div>
+      <p class="muted small" style="margin-top:var(--s-3)">Content width 1240px, gutters 16–40px. Body copy never runs wider than ~640px.</p>
+    </div>
+    <div>
+      <span class="ds-label">06 — Radius &amp; depth</span>
+      <div class="radius-demo">
+        <div style="border-radius:var(--r-sm)">10 · inputs</div>
+        <div style="border-radius:var(--r-md)">18 · cards</div>
+        <div style="border-radius:var(--r-lg)">28 · images</div>
+        <div style="border-radius:var(--r-pill);width:160px;place-items:center">pill · buttons</div>
+      </div>
+      <p class="muted small" style="margin-top:var(--s-3)">Depth comes from hairline borders and color blocks, not shadows. A single soft shadow appears only on card hover.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Components -->
+<section class="ds-block">
+  <div class="container">
+    <span class="ds-label">07 — Components</span>
+    <h4>Buttons</h4>
+    <div class="btn-row" style="margin-bottom:var(--s-3)">
+      <a class="btn btn-primary" href="#">Schedule Appointment</a>
+      <a class="btn btn-outline" href="#">Call (555) 010-0001</a>
+      <a class="btn btn-primary btn-sm" href="#">Pay Online</a>
+      <a class="link-arrow" href="#">View smile gallery</a>
+    </div>
+    <div class="btn-row bg-navy" style="padding:var(--s-4);border-radius:var(--r-md);margin-bottom:var(--s-6)">
+      <a class="btn btn-light" href="#">Book a Cosmetic Consultation</a>
+      <a class="btn btn-ghost-light" href="#">Call the Office</a>
+    </div>
+
+    <h4>Service cards</h4>
+    <div class="grid-3" style="margin-bottom:var(--s-6)">
+      <a class="card is-featured" href="#"><span class="card-num">01</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9c0-3 3-5 8-5s8 2 8 5-2 5-3 9c-.5 2-2.5 2-3 0l-1-3h-2l-1 3c-.5 2-2.5 2-3 0-1-4-3-6-3-9Z"/></svg></span><h3>Invisalign</h3><p>Clear aligners planned around your schedule.</p></a>
+      <a class="card" href="#"><span class="card-num">02</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></span><h3>Porcelain Veneers</h3><p>Custom-shaded by Dr. Anna for a natural finish.</p></a>
+      <a class="card" href="#"><span class="card-num">03</span><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3h8l-1 6H9zM10 9v12M14 9v12M7 13h10M7 17h10"/></svg></span><h3>Dental Implants</h3><p>Permanent, natural-feeling tooth replacement.</p></a>
+    </div>
+
+    <h4>Review &amp; stats</h4>
+    <div class="grid-2" style="margin-bottom:var(--s-6)">
+      <div class="review bg-sky"><span class="quote-mark">“</span><p>Sample review. Replace with a real, verbatim Google review before launch; never write reviews.</p><footer><span class="stars">★★★★★</span>Patient name</footer></div>
+      <div class="stats" style="grid-template-columns:1fr 1fr;align-self:center"><div class="stat"><b>1985</b><span>Family practice since</span></div><div class="stat"><b>350+</b><span>Five-star reviews</span></div></div>
+    </div>
+
+    <h4>Photography placeholder</h4>
+    <p class="muted small">Used anywhere a photo is still pending (before &amp; after cases). Swap for the real image in Elementor; the frame and crop stay the same.</p>
+    <div class="grid-3">
+      <div class="frame" style="aspect-ratio:4/5"><img src="assets/img/dr-anna.jpg" alt="Dr. Anna Example"></div>
+      <div class="frame" style="aspect-ratio:4/5"><img src="assets/img/dr-ben.jpg" alt="Dr. Ben Example"></div>
+      <div class="frame ph" style="aspect-ratio:4/5"><div><small>Before / After</small><strong>Veneer case 01</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Voice -->
+<section class="ds-block bg-ivory">
+  <div class="container split">
+    <div><span class="ds-label">08 — Voice</span><h2>Warm, honest,<br><em>never salesy.</em></h2></div>
+    <ul class="checks">
+      <li><b>Lead with people.</b> "Two dentists. Dentist &amp; patient. One community."</li>
+      <li><b>Lean on proof.</b> 350+ five-star reviews, family practice since 1985.</li>
+      <li><b>Short headlines, plain sentences.</b> One idea per section.</li>
+      <li><b>Cosmetic copy sells confidence,</b> not procedures: "a smile that feels like you."</li>
+      <li><b>Avoid:</b> "state-of-the-art," "cutting-edge," exclamation marks, dental jargon.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Elementor -->
+<section class="ds-block" id="elementor">
+  <div class="container">
+    <span class="ds-label">09 — Elementor mapping</span>
+    <h2 style="margin-bottom:var(--s-4)">Set these once in Site Settings.</h2>
+    <div style="overflow-x:auto">
+    <table class="elementor-map">
+      <tr><th>Elementor setting</th><th>Value</th><th>Token</th></tr>
+      <tr><td>Global Color · Primary</td><td>#1F3A5F</td><td>--navy</td></tr>
+      <tr><td>Global Color · Secondary</td><td>#8FAACB</td><td>--powder</td></tr>
+      <tr><td>Global Color · Text</td><td>#1A2433</td><td>--ink</td></tr>
+      <tr><td>Global Color · Accent</td><td>#C8A35A</td><td>--gold</td></tr>
+      <tr><td>Custom colors</td><td>Deep Navy #152A46 · Powder Tint #DFE8F2 · Ivory #F6F1EA · Sky #F2F6FA · Muted #5D6878 · Line #E6E2DB</td><td>—</td></tr>
+      <tr><td>Global Font · Primary (headings)</td><td>Cormorant Garamond 500</td><td>--font-display</td></tr>
+      <tr><td>Global Font · Secondary / Text</td><td>Manrope 400</td><td>--font-body</td></tr>
+      <tr><td>Global Font · Accent (eyebrow, buttons)</td><td>Manrope 600, 12px, uppercase, letter-spacing 2.9px</td><td>.eyebrow</td></tr>
+      <tr><td>Layout · Content width</td><td>1240px · container padding 80–144px top/bottom</td><td>--container / --section-y</td></tr>
+      <tr><td>Buttons</td><td>Pill radius 999px · padding 17px 28px · Manrope 600 14px</td><td>.btn</td></tr>
+      <tr><td>Breakpoints</td><td>Tablet 1024px · Mobile 760px</td><td>—</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
